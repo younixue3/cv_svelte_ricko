@@ -23,6 +23,11 @@
   import sppdigital from '$lib/asset/spp-digital-system.png';
   import infratech from '$lib/asset/infratech.png';
   import basuhyuk from '$lib/asset/basuhyuk-mobile.jpeg';
+  import keikoJulia from '$lib/asset/keiko-julia.png';
+  import xyStudio from '$lib/asset/xy-studio.png';
+  import helloElisa from '$lib/asset/cv-noor-elisa.png';
+  import jelaskanCaranya from '$lib/asset/jelaskan-caranya.png';
+  import solarcell from '$lib/asset/solarcell.png';
 
   let heroRef;
   let expRef;
@@ -176,6 +181,11 @@
     { title: 'Portal Wisata Pampang', subtitle: 'Cultural Tourism', period: '2023', desc: 'Digital platform for Desa Budaya Pampang featuring event calendars and traditional ceremonies.', image: portal, link: '#', tech: ['Laravel', 'Inertia.js', 'React.js', 'TypeScript'] },
     { title: 'On-Journey', subtitle: 'Travel Platform', period: '2021 - 2024', desc: 'Travel platform connecting travelers with agents for Indonesian destinations.', image: onjourney, link: 'https://onjourney.id', tech: ['Nuxt.js', 'Django', 'Firebase', 'Tailwind CSS'] },
     { title: 'HBICS Website', subtitle: 'School System', period: '2022 - 2023', desc: 'Student information system for academic guidance and achievements tracking with live chat.', image: hbics, link: 'https://highschool.hbics.sch.id/', tech: ['React.js', 'Vue.js', 'Django', 'TypeScript', 'Socket.io'] },
+    { title: 'Keiko Julia', subtitle: 'Personal Portfolio', period: 'Sep 2025', desc: 'Personal portfolio website built with Astro JS featuring smooth GSAP animations, Firebase integration for dynamic content management, and a modern UI design system.', image: keikoJulia, link: 'https://keikojulia-astro.vercel.app/', tech: ['Astro JS', 'GSAP', 'Tailwind CSS', 'Shadcn UI', 'Firebase'] },
+    { title: 'XY Studio', subtitle: 'Creative Studio Profile', period: 'Mei 2025', desc: 'Multi-framework Astro project showcasing a creative studio profile with Svelte, Vue, and React components, powered by Golang PocketBase backend for content management.', image: xyStudio, link: 'https://xystudio-id.vercel.app/', tech: ['Astro JS', 'Svelte', 'Vue', 'React', 'Tailwind CSS', 'Golang', 'PocketBase'] },
+    { title: 'Hello Elisa', subtitle: 'Portfolio Website', period: 'Jun 2026', desc: 'Elegant portfolio website with immersive GSAP scroll animations and a clean, minimal Astro JS architecture for optimal performance.', image: helloElisa, link: 'https://hello-elisa.vercel.app/', tech: ['Astro JS', 'GSAP'] },
+    { title: 'Jelaskan Caranya', subtitle: 'How-to Guide Platform', period: 'Mar 2026', desc: 'Step-by-step guide platform built with Astro JS and React, featuring a clean Shadcn UI design system and responsive Tailwind CSS styling.', image: jelaskanCaranya, link: 'https://jelaskan-caranya.vercel.app/', tech: ['Astro JS', 'React', 'Tailwind CSS', 'Shadcn UI'] },
+    { title: 'SolarCell', subtitle: 'Solar Energy Landing Page', period: 'Jul 2026', desc: 'Modern landing page for solar energy solutions built with Astro JS and Tailwind CSS, showcasing clean energy products with a responsive and performant design.', image: solarcell, link: 'https://solarcell-beryl.vercel.app/', tech: ['Astro JS', 'Tailwind CSS'] },
   ];
 
   const certifications = [
@@ -372,8 +382,14 @@
       {#each portfolio as item, i}
         {@const color = accentColors[i % accentColors.length]}
         <div class="gsap-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-          <div class="relative h-48 overflow-hidden">
-            <img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+          <div class="relative h-48 overflow-hidden bg-gray-100">
+            {#if item.image}
+              <img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+            {:else}
+              <div class="w-full h-full bg-gradient-to-br {color} flex items-center justify-center">
+                <span class="text-5xl font-bold text-white/80">{item.title.charAt(0)}</span>
+              </div>
+            {/if}
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div class="absolute top-3 left-3"><span class="text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700 px-2.5 py-1 rounded-full shadow-sm">{item.period}</span></div>
             <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
