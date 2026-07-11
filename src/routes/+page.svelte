@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
   import PopUpImage from './Component/PopUpImage.svelte';
+  import ProjectGallery from './Component/ProjectGallery.svelte';
 
   import logo from '$lib/asset/rmbg.png';
   import cert1 from '$lib/asset/cert1.png';
@@ -28,6 +29,11 @@
   import helloElisa from '$lib/asset/cv-noor-elisa.png';
   import jelaskanCaranya from '$lib/asset/jelaskan-caranya.png';
   import solarcell from '$lib/asset/solarcell.png';
+  import jelaskanCaranya2 from '$lib/asset/jelaskancaranya_2.png';
+  import sds1 from '$lib/asset/sds_school_digital_system_1.png';
+  import sds2 from '$lib/asset/sds_school_digital_system_2.png';
+  import ngomonginit1 from '$lib/asset/ngomonginit_1.png';
+  import ngomonginit2 from '$lib/asset/ngomonginit_2.png';
 
   let heroRef;
   let expRef;
@@ -35,6 +41,7 @@
   let eduRef;
   let projectRef;
   let certRef;
+  let galleryComp;
 
   onMount(async () => {
     if (!browser) return;
@@ -168,24 +175,25 @@
   ];
 
   const portfolio = [
-    { title: 'SolarCell', subtitle: 'Solar Energy Landing Page', period: 'Jul 2026', desc: 'Modern landing page for solar energy solutions built with Astro JS and Tailwind CSS, showcasing clean energy products with a responsive and performant design.', image: solarcell, link: 'https://solarcell-beryl.vercel.app/', tech: ['Astro JS', 'Tailwind CSS'] },
-    { title: 'Hello Elisa', subtitle: 'Portfolio Website', period: 'Jun 2026', desc: 'Elegant portfolio website with immersive GSAP scroll animations and a clean, minimal Astro JS architecture for optimal performance.', image: helloElisa, link: 'https://hello-elisa.vercel.app/', tech: ['Astro JS', 'GSAP'] },
-    { title: 'Jelaskan Caranya', subtitle: 'How-to Guide Platform', period: 'Mar 2026', desc: 'Step-by-step guide platform built with Astro JS and React, featuring a clean Shadcn UI design system and responsive Tailwind CSS styling.', image: jelaskanCaranya, link: 'https://jelaskan-caranya.vercel.app/', tech: ['Astro JS', 'React', 'Tailwind CSS', 'Shadcn UI'] },
-    { title: 'Infratech', subtitle: 'Infrastructure Management', period: '2026', desc: 'Comprehensive platform for managing infrastructure projects and assets, featuring inventory tracking, maintenance scheduling, work order management, and data-driven reporting dashboards. Built to streamline operational workflows.', image: infratech, link: 'https://infratechnetwork.com/', tech: ['Laravel', 'Tailwind CSS', 'MySQL'] },
-    { title: 'SPP Digital System', subtitle: 'School Tuition Management', period: '2026', desc: 'Digital platform for managing student tuition payments with automated billing schedules, installment tracking, real-time payment reconciliation, and comprehensive financial reporting. Streamlines school financial operations for educational institutions.', image: sppdigital, link: 'https://spp-digital-system.vercel.app/', tech: ['Golang', 'Nuxt.js', 'PostgreSQL', 'Finance Skill'] },
-    { title: 'Basuhyuk Mobile', subtitle: 'Laundry Service App', period: '2026', desc: 'On-demand laundry service mobile application connecting customers with local laundry providers. Features real-time order tracking, scheduled pickup/delivery, integrated payment gateway, and provider management for a seamless service experience.', image: basuhyuk, link: '#', tech: ['Golang', 'GoFiber', 'React Native', 'Tailwind CSS', 'PostgreSQL'] },
-    { title: 'Keiko Julia', subtitle: 'Keiko Julia Prototype', period: 'Sep 2025', desc: 'Designed the Keiko Julia website, serving as the benchmark reference for SEO results on the current Keiko Julia site.', image: keikoJulia, link: 'https://keikojulia-astro.vercel.app/', tech: ['Astro JS', 'GSAP', 'Tailwind CSS', 'Shadcn UI', 'Firebase'] },
-    { title: 'XY Studio', subtitle: 'Creative Studio Profile', period: 'Mei 2025', desc: 'Multi-framework Astro project showcasing a creative studio profile with Svelte, Vue, and React components, powered by Golang PocketBase backend for content management.', image: xyStudio, link: 'https://xystudio-id.vercel.app/', tech: ['Astro JS', 'Svelte', 'Vue', 'React', 'Tailwind CSS', 'Golang', 'PocketBase'] },
-    { title: 'SI-Penggaji', subtitle: 'Payroll System', period: 'Jan 2025 - Present', desc: 'Comprehensive payroll system reducing processing time and eliminating manual errors. Centralized employee management, automated attendance, leave requests, and digital payslip generation.', image: sipenggaji, link: 'https://si-penggaji.com/', tech: ['Django', 'Tailwind CSS', 'PostgreSQL'] },
-    { title: 'Disperindagkop', subtitle: 'Information System', period: 'Sep 2024 - Present', desc: 'Data-driven system for North Kalimantan\'s Department of Industry consolidating SME data across 5 districts with analytics dashboards.', image: disperindagkop, link: 'https://disperindagkop.tiaka.web.id/', tech: ['Laravel', 'React.js', 'OpenLayers', 'ShadCN UI', 'TypeScript'] },
-    { title: 'SI-Nazwa', subtitle: 'Bakery Management', period: 'Apr 2024 - Present', desc: 'Mobile-first bakery solution integrating inventory, production, delivery tracking, and POS with real-time sync.', image: sinazwa, link: 'https://pia-nazwa-smd.shop/', tech: ['Next.js', 'Laravel', 'React.js', 'Tailwind CSS'] },
-    { title: 'Panglima Propertindo', subtitle: 'Property Website', period: '2024', desc: 'Sharia-compliant property developer website with responsive design.', image: panglima, link: 'https://panglimapropertindo.id/', tech: ['Next.js', 'React.js', 'Laravel', 'Tailwind CSS'] },
-    { title: 'On-Journey', subtitle: 'Travel Platform', period: '2021 - 2024', desc: 'Travel platform connecting travelers with agents for Indonesian destinations.', image: onjourney, link: 'https://onjourney.id', tech: ['Nuxt.js', 'Django', 'Firebase', 'Tailwind CSS'] },
-    { title: 'Satu Data Mahulu', subtitle: 'Open Data Platform', period: 'Feb 2023 - Present', desc: 'Unified data platform consolidating information from 12 government departments with API integrations.', image: onedata, link: 'https://data.mahakamulukab.go.id/', tech: ['CKAN', 'Django', 'Python', 'PostgreSQL', 'Docker'] },
-    { title: 'e-SINTA', subtitle: 'Data Analysis Platform', period: 'Oct 2023 - Nov 2023', desc: 'Analysis platform identifying high-risk areas for poverty interventions. Improved resource allocation by 50%.', image: esinta, link: '#', tech: ['Laravel'] },
-    { title: 'Portal Wisata Pampang', subtitle: 'Cultural Tourism', period: '2023', desc: 'Digital platform for Desa Budaya Pampang featuring event calendars and traditional ceremonies.', image: portal, link: '#', tech: ['Laravel', 'Inertia.js', 'React.js', 'TypeScript'] },
-    { title: 'HBICS Website', subtitle: 'School System', period: '2022 - 2023', desc: 'Student information system for academic guidance and achievements tracking with live chat.', image: hbics, link: 'https://highschool.hbics.sch.id/', tech: ['React.js', 'Vue.js', 'Django', 'TypeScript', 'Socket.io'] },
-    { title: 'Check In/Out App', subtitle: 'Employee Tracking', period: 'Dec 2021 - Jun 2023', desc: 'Mobile solution eliminating paper-based employee tracking with Google Maps location verification.', image: onjourney, link: '#', tech: ['Vue Native', 'Django', 'Django REST Framework', 'Google Maps API'] },
+    { title: 'Ngomonginit.com', subtitle: 'Tech Blog & Digital Solutions', period: '2025 - Present', desc: 'Blog, products, and digital solutions covering programming, software engineering, digital products, and technology trends. Provides technical articles, free consultation, and digital product development services with a strategic approach from idea to execution.', image: ngomonginit1, gallery: [ngomonginit1, ngomonginit2], link: 'https://ngomonginit.com', tech: ['Django', 'Python', 'Nginx', 'Ubuntu', 'PWA', 'Google Analytics', 'Google Tag Manager', 'Microsoft Clarity'] },
+    { title: 'SolarCell', subtitle: 'Solar Energy Landing Page', period: 'Jul 2026', desc: 'Modern landing page for solar energy solutions built with Astro JS and Tailwind CSS, showcasing clean energy products with a responsive and performant design.', image: solarcell, gallery: [solarcell], link: 'https://solarcell-beryl.vercel.app/', tech: ['Astro JS', 'Tailwind CSS'] },
+    { title: 'Hello Elisa', subtitle: 'Portfolio Website', period: 'Jun 2026', desc: 'Elegant portfolio website with immersive GSAP scroll animations and a clean, minimal Astro JS architecture for optimal performance.', image: helloElisa, gallery: [helloElisa], link: 'https://hello-elisa.vercel.app/', tech: ['Astro JS', 'GSAP'] },
+    { title: 'Jelaskan Caranya', subtitle: 'How-to Guide Platform', period: 'Mar 2026', desc: 'Step-by-step guide platform built with Astro JS and React, featuring a clean Shadcn UI design system and responsive Tailwind CSS styling.', image: jelaskanCaranya, gallery: [jelaskanCaranya, jelaskanCaranya2], link: 'https://jelaskan-caranya.vercel.app/', tech: ['Astro JS', 'React', 'Tailwind CSS', 'Shadcn UI'] },
+    { title: 'Infratech', subtitle: 'Infrastructure Management', period: '2026', desc: 'Comprehensive platform for managing infrastructure projects and assets, featuring inventory tracking, maintenance scheduling, work order management, and data-driven reporting dashboards. Built to streamline operational workflows.', image: infratech, gallery: [infratech], link: 'https://infratechnetwork.com/', tech: ['Laravel', 'Tailwind CSS', 'MySQL'] },
+    { title: 'SDS School Digital Systems', subtitle: 'School Digital Platform', period: '2026', desc: 'Digital platform for school ecosystem transformation. Integrated management, guaranteed data security, multi-channel notifications (WhatsApp & Email), digital attendance, online student admission, computer-based testing (CBT), and real-time financial reports for the entire academic community.', image: sds1, gallery: [sds1, sds2], link: 'https://spp-digital-system.vercel.app/', tech: ['Golang', 'Nuxt.js', 'PostgreSQL', 'Finance Skill'] },
+    { title: 'Basuhyuk Mobile', subtitle: 'Laundry Service App', period: '2026', desc: 'On-demand laundry service mobile application connecting customers with local laundry providers. Features real-time order tracking, scheduled pickup/delivery, integrated payment gateway, and provider management for a seamless service experience.', image: basuhyuk, gallery: [basuhyuk], link: '#', tech: ['Golang', 'GoFiber', 'React Native', 'Tailwind CSS', 'PostgreSQL'] },
+    { title: 'Keiko Julia', subtitle: 'Keiko Julia Prototype', period: 'Sep 2025', desc: 'Designed the Keiko Julia website, serving as the benchmark reference for SEO results on the current Keiko Julia site.', image: keikoJulia, gallery: [keikoJulia], link: 'https://keikojulia-astro.vercel.app/', tech: ['Astro JS', 'GSAP', 'Tailwind CSS', 'Shadcn UI', 'Firebase'] },
+    { title: 'XY Studio', subtitle: 'Creative Studio Profile', period: 'Mei 2025', desc: 'Multi-framework Astro project showcasing a creative studio profile with Svelte, Vue, and React components, powered by Golang PocketBase backend for content management.', image: xyStudio, gallery: [xyStudio], link: 'https://xystudio-id.vercel.app/', tech: ['Astro JS', 'Svelte', 'Vue', 'React', 'Tailwind CSS', 'Golang', 'PocketBase'] },
+    { title: 'SI-Penggaji', subtitle: 'Payroll System', period: 'Jan 2025 - Present', desc: 'Comprehensive payroll system reducing processing time and eliminating manual errors. Centralized employee management, automated attendance, leave requests, and digital payslip generation.', image: sipenggaji, gallery: [sipenggaji], link: 'https://si-penggaji.com/', tech: ['Django', 'Tailwind CSS', 'PostgreSQL'] },
+    { title: 'Disperindagkop', subtitle: 'Information System', period: 'Sep 2024 - Present', desc: 'Data-driven system for North Kalimantan\'s Department of Industry consolidating SME data across 5 districts with analytics dashboards.', image: disperindagkop, gallery: [disperindagkop], link: 'https://disperindagkop.tiaka.web.id/', tech: ['Laravel', 'React.js', 'OpenLayers', 'ShadCN UI', 'TypeScript'] },
+    { title: 'SI-Nazwa', subtitle: 'Bakery Management', period: 'Apr 2024 - Present', desc: 'Mobile-first bakery solution integrating inventory, production, delivery tracking, and POS with real-time sync.', image: sinazwa, gallery: [sinazwa], link: 'https://pia-nazwa-smd.shop/', tech: ['Next.js', 'Laravel', 'React.js', 'Tailwind CSS'] },
+    { title: 'Panglima Propertindo', subtitle: 'Property Website', period: '2024', desc: 'Sharia-compliant property developer website with responsive design.', image: panglima, gallery: [panglima], link: 'https://panglimapropertindo.id/', tech: ['Next.js', 'React.js', 'Laravel', 'Tailwind CSS'] },
+    { title: 'On-Journey', subtitle: 'Travel Platform', period: '2021 - 2024', desc: 'Travel platform connecting travelers with agents for Indonesian destinations.', image: onjourney, gallery: [onjourney], link: 'https://onjourney.id', tech: ['Nuxt.js', 'Django', 'Firebase', 'Tailwind CSS'] },
+    { title: 'Satu Data Mahulu', subtitle: 'Open Data Platform', period: 'Feb 2023 - Present', desc: 'Unified data platform consolidating information from 12 government departments with API integrations.', image: onedata, gallery: [onedata], link: 'https://data.mahakamulukab.go.id/', tech: ['CKAN', 'Django', 'Python', 'PostgreSQL', 'Docker'] },
+    { title: 'e-SINTA', subtitle: 'Data Analysis Platform', period: 'Oct 2023 - Nov 2023', desc: 'Analysis platform identifying high-risk areas for poverty interventions. Improved resource allocation by 50%.', image: esinta, gallery: [esinta], link: '#', tech: ['Laravel'] },
+    { title: 'Portal Wisata Pampang', subtitle: 'Cultural Tourism', period: '2023', desc: 'Digital platform for Desa Budaya Pampang featuring event calendars and traditional ceremonies.', image: portal, gallery: [portal], link: '#', tech: ['Laravel', 'Inertia.js', 'React.js', 'TypeScript'] },
+    { title: 'HBICS Website', subtitle: 'School System', period: '2022 - 2023', desc: 'Student information system for academic guidance and achievements tracking with live chat.', image: hbics, gallery: [hbics], link: 'https://highschool.hbics.sch.id/', tech: ['React.js', 'Vue.js', 'Django', 'TypeScript', 'Socket.io'] },
+    { title: 'Check In/Out App', subtitle: 'Employee Tracking', period: 'Dec 2021 - Jun 2023', desc: 'Mobile solution eliminating paper-based employee tracking with Google Maps location verification.', image: onjourney, gallery: [onjourney], link: '#', tech: ['Vue Native', 'Django', 'Django REST Framework', 'Google Maps API'] },
   ];
 
   const certifications = [
@@ -199,9 +207,9 @@
   ];
 
   const skillCategories = [
-    { name: 'Frontend Development', icon: 'fa-desktop', skills: ['React.js', 'Next.js', 'Vue.js', 'Svelte', 'TailwindCSS', 'Responsive Design', 'UI/UX Implementation'] },
-    { name: 'Backend Development', icon: 'fa-server', skills: ['Python', 'Django', 'Django REST Framework', 'PHP', 'Laravel', 'Database Optimization', 'Microservices'] },
-    { name: 'DevOps & Workflow', icon: 'fa-cogs', skills: ['Git', 'Docker', 'API Integration', 'Agile/Scrum', 'Test Driven Development'] },
+    { name: 'Frontend Development', icon: 'fa-desktop', skills: ['React.js', 'Next.js', 'Vue.js', 'Svelte', 'Astro JS', 'TypeScript', 'TailwindCSS', 'GSAP', 'Responsive Design'] },
+    { name: 'Backend Development', icon: 'fa-server', skills: ['Python', 'Django', 'Golang', 'PHP', 'Laravel', 'Firebase', 'PostgreSQL', 'MySQL', 'API Integration'] },
+    { name: 'DevOps & Tools', icon: 'fa-cogs', skills: ['Git', 'Docker', 'Nginx', 'Ubuntu', 'Agile/Scrum'] },
   ];
 </script>
 
@@ -378,11 +386,14 @@
       <p class="text-gray-500 mt-3 max-w-xl mx-auto">Real-world applications built from the ground up</p>
     </div>
 
+    <ProjectGallery bind:this={galleryComp} />
+
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" bind:this={projectRef}>
       {#each portfolio as item, i}
         {@const color = accentColors[i % accentColors.length]}
         <div class="gsap-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-          <div class="relative h-48 overflow-hidden bg-gray-100">
+          <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+          <div class="relative h-48 overflow-hidden bg-gray-100 cursor-pointer" on:click={() => galleryComp.open(item.gallery, 0, item.title)} role="button" tabindex="0" on:keydown={(e) => e.key === 'Enter' && galleryComp.open(item.gallery, 0, item.title)}>
             {#if item.image}
               <img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" />
             {:else}
@@ -393,7 +404,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div class="absolute top-3 left-3"><span class="text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700 px-2.5 py-1 rounded-full shadow-sm">{item.period}</span></div>
             <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
-              <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm text-gray-900 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-white transition-colors shadow-lg"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm text-gray-900 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-white transition-colors shadow-lg" on:click|stopPropagation><i class="fas fa-external-link-alt"></i> Live Demo</a>
             </div>
           </div>
           <div class="relative p-6">
