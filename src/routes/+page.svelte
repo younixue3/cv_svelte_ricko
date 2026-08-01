@@ -34,6 +34,7 @@
   import sds2 from '$lib/asset/sds_school_digital_system_2.png';
   import ngomonginit1 from '$lib/asset/ngomonginit_1.png';
   import ngomonginit2 from '$lib/asset/ngomonginit_2.png';
+  import juheunhwa from '$lib/asset/juheunhwa.png';
 
   let heroRef;
   let expRef;
@@ -175,6 +176,7 @@
   ];
 
   const portfolio = [
+    { title: 'Juheunhwa', subtitle: 'Korean Botanical Body Care E-Commerce', period: '2026', desc: 'Premium e-commerce store for Korean botanical body care, harnessing the wisdom of Hanbang herbal medicine. Features curated collections of body lotions, shower gels, and scrubs with botanical formulations designed to rejuvenate skin and soothe senses.', image: juheunhwa, gallery: [juheunhwa], link: 'https://juheunhwa.com', tech: ['Next.js', 'React', 'Firebase', 'Tailwind CSS', 'Google Analytics', 'Google Tag Manager', 'Vercel'] },
     { title: 'Ngomonginit.com', subtitle: 'Tech Blog & Digital Solutions', period: '2025 - Present', desc: 'Blog, products, and digital solutions covering programming, software engineering, digital products, and technology trends. Provides technical articles, free consultation, and digital product development services with a strategic approach from idea to execution.', image: ngomonginit1, gallery: [ngomonginit1, ngomonginit2], link: 'https://ngomonginit.com', tech: ['Django', 'Python', 'Nginx', 'Ubuntu', 'PWA', 'Google Analytics', 'Google Tag Manager', 'Microsoft Clarity'] },
     { title: 'SolarCell', subtitle: 'Solar Energy Landing Page', period: 'Jul 2026', desc: 'Modern landing page for solar energy solutions built with Astro JS and Tailwind CSS, showcasing clean energy products with a responsive and performant design.', image: solarcell, gallery: [solarcell], link: 'https://solarcell-beryl.vercel.app/', tech: ['Astro JS', 'Tailwind CSS'] },
     { title: 'Hello Elisa', subtitle: 'Portfolio Website', period: 'Jun 2026', desc: 'Elegant portfolio website with immersive GSAP scroll animations and a clean, minimal Astro JS architecture for optimal performance.', image: helloElisa, gallery: [helloElisa], link: 'https://hello-elisa.vercel.app/', tech: ['Astro JS', 'GSAP'] },
