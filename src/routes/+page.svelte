@@ -3,6 +3,7 @@
   import { browser } from '$app/environment';
   import PopUpImage from './Component/PopUpImage.svelte';
   import ProjectGallery from './Component/ProjectGallery.svelte';
+  import SupportButton from './Component/SupportButton.svelte';
 
   import logo from '$lib/asset/rmbg.png';
   import cert1 from '$lib/asset/cert1.png';
@@ -256,10 +257,11 @@
             Experience <i class="fas fa-briefcase text-sm"></i>
           </a>
         </div>
-      </div>
-    </div>
+</div>
   </div>
 </section>
+
+<SupportButton />
 
 <!-- Experience -->
 <section id="experience" class="py-16 lg:py-24 bg-gray-50">
