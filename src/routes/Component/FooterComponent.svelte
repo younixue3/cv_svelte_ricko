@@ -6,10 +6,10 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
       <div class="flex items-center gap-3">
-        <img src={logo} alt="Ricko Tiaka" class="h-10 w-10 rounded-full ring-2 ring-white/20" />
+        <img src={logo} alt="Ricko Tiaka" class="h-10 w-10 rounded-full ring-2 ring-white/20" loading="lazy" decoding="async" />
         <div>
           <p class="text-sm font-medium">Ricko Caesar Aprilla Tiaka</p>
-          <p class="text-xs text-gray-400">Frontend & Full-Stack Developer</p>
+          <p class="text-xs text-gray-400">IT Supervisor · Full-Stack Developer</p>
         </div>
       </div>
 

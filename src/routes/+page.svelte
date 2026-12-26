@@ -1,4 +1,4 @@
-<script>
+﻿<script lang="ts">
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
   import PopUpImage from './Component/PopUpImage.svelte';
@@ -37,24 +37,27 @@
   import ngomonginit2 from '$lib/asset/ngomonginit_2.png';
   import juheunhwa from '$lib/asset/juheunhwa.png';
 
-  let heroRef;
-  let expRef;
-  let skillRef;
-  let eduRef;
-  let projectRef;
-  let certRef;
-  let galleryComp;
+  let heroRef!: HTMLElement;
+  let expRef!: HTMLElement;
+  let skillRef!: HTMLElement;
+  let eduRef!: HTMLElement;
+  let projectRef!: HTMLElement;
+  let certRef!: HTMLElement;
+  let galleryComp!: { open: (imgList: string[], startIndex?: number, altText?: string) => void };
 
   onMount(async () => {
     if (!browser) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
 
     const { gsap } = await import('gsap');
     const { ScrollTrigger } = await import('gsap/ScrollTrigger');
     gsap.registerPlugin(ScrollTrigger);
 
     gsap.fromTo(heroRef,
-      { opacity: 0, y: 60 },
-      { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', clearProps: 'transform' }
     );
 
     [expRef, skillRef, eduRef, projectRef, certRef].forEach((ref) => {
@@ -62,13 +65,18 @@
       const cards = ref.querySelectorAll('.gsap-card');
       if (!cards.length) return;
       gsap.fromTo(cards,
-        { opacity: 0, y: 50 },
+        { opacity: 0, y: 36 },
         {
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: ref,
-            start: 'top 80%',
-            toggleActions: 'play none none none',
+            start: 'top 85%',
+            once: true,
           },
         }
       );
@@ -87,10 +95,43 @@
 
   const experiences = [
     {
+      company: 'Golden Season Hotel',
+      location: 'Samarinda, Indonesia',
+      roles: [
+        { title: 'Information Technology Supervisor', period: 'Aug 2026 - Present', highlights: [
+          'Developed the attendance workflow around fingerprint device data (Excel/CSV), validating punches, matching them to staff records, and producing daily attendance plus complete reports.',
+          'Reduced the manual scanlog cycle from about 7 days to 1-2 hours per cycle for data extraction and full employee attendance analysis — roughly 97% less processing time on a standard 8-hour workday.',
+          'Streamlined the creation of berita acara (official meeting records), leave, and permission documents through the system, with complete data entry and fewer manual errors.',
+          'Built an internal information channel, including an internal FAQ, so staff can find answers faster.',
+          'Maintained HR master data (staff, groups, shifts, schedules, leave requests, shift swaps) and supported digital signing, PDF output, and QR verification for official documents.',
+          'Maintained gym member data, the POS terminal, and public content including packages, promotions, articles, and FAQs.',
+          'Monitored the system, resolved issues, managed accounts and access, and worked with non-technical staff to keep data accurate.',
+        ]},
+      ],
+      tools: ['PHP', 'Laravel', 'MySQL', 'SQLite', 'REST API', 'Astro', 'React', 'Excel/CSV', 'PDF', 'QR Verification', 'Git', 'MikroTik', 'Ruijie', 'PABX', 'IT Support & Smart Door Lock'],
+    },
+    {
+      company: 'NgomonginIT.com',
+      location: 'Samarinda, Indonesia',
+      roles: [
+        { title: 'Founder', period: 'Apr 2025 - Present', highlights: [
+          'Founded and lead NgomonginIT, a technology platform for digital products, technical knowledge sharing, and software development services.',
+          'Define company vision, product strategy, and roadmap while leading end-to-end delivery from requirements to deployment.',
+          'Design and build scalable web applications, collaborate with clients on technical solutions, and maintain code quality through best practices.',
+        ]},
+        { title: 'Author', period: 'Sep 2025 - Present', highlights: [
+          'Research emerging technologies and publish technical articles on web development, backend/frontend engineering, cloud, and developer tools.',
+          'Produce educational short-form content and turn complex topics into practical learning resources for the developer community.',
+          'Manage website content, SEO, Google AdSense, and monetization; published 4,000+ article reads, 70,000+ video views, and grew 150+ followers.',
+        ]},
+      ],
+      tools: ['Django', 'Python', 'Nginx', 'Ubuntu', 'SEO', 'Google Analytics', 'Google Tag Manager', 'Google AdSense', 'Microsoft Clarity', 'Content Strategy'],
+    },
+    {
       company: 'Keiko Julia Jewelry',
       location: 'Singapore (Remote)',
       roles: [
-        { title: 'Full-Stack Developer', period: 'Oct 2025 - June 2026', highlights: [
+        { title: 'Full-Stack Developer', period: 'Oct 2025 - Jun 2026', highlights: [
           'Built official website with Next.js, React, Tailwind, Firebase; raised PageSpeed 49 to 81+ via WebP, caching, Core Web Vitals.',
           'Implemented seasonal themes, dynamic SEO, cart system, Google-login RBAC, product-variant manager, Shopee-Express logistics, FCM.',
           'Enhanced Android app stability; fixed NPM/TS issues, prepared Play & App Store pipelines.',
@@ -100,6 +141,7 @@
           'Collaborated with Management & Marketing on roadmap, product execution, and secure handover protocols.',
         ]},
       ],
+      tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vercel', 'FCM', 'Google Login/RBAC', 'Microsoft Clarity', 'SEO', 'Android'],
     },
     {
       company: 'Expertri',
@@ -114,6 +156,7 @@
           'Optimized Odoo ERP modules accelerating reporting by 35%, enabling real-time BI.',
         ]},
       ],
+      tools: ['Python', 'Odoo ERP', 'PostgreSQL', 'Integration Scripts', 'Linux', 'Business Intelligence'],
     },
     {
       company: 'Panglima Propertindo',
@@ -128,6 +171,7 @@
           'Established API integration protocols with backend teams reducing bottlenecks.',
         ]},
       ],
+      tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'ShadCN UI', 'REST API', 'Figma'],
     },
     {
       company: 'Universitas Muhammadiyah Kalimantan Timur',
@@ -142,6 +186,7 @@
           'Developed "D3 Tracer Study" application system.',
         ]},
       ],
+      tools: ['Vue.js', 'Django', 'Python', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'REST API'],
     },
     {
       company: 'On-Journey.id',
@@ -154,6 +199,7 @@
           'Contributed to frontend development with Vue.js including itinerary UI, admin form inputs, review and rating features on catalog.',
         ]},
       ],
+      tools: ['Django', 'Django REST Framework', 'Vue.js', 'Nuxt.js', 'Firebase', 'PostgreSQL', 'Tailwind CSS'],
     },
     {
       company: 'Yayasan Tunas Cahaya Bangsa',
@@ -168,6 +214,7 @@
           'Collaborated with ICT staff on network testing and maintenance across the foundation.',
         ]},
       ],
+      tools: ['Laravel', 'PHP', 'Vue.js', 'MySQL', 'PC/Laptop Maintenance', 'LAN/Network Maintenance', 'IT Support'],
     },
   ];
 
@@ -213,12 +260,13 @@
     { name: 'Frontend Development', icon: 'fa-desktop', skills: ['React.js', 'Next.js', 'Vue.js', 'Svelte', 'Astro JS', 'TypeScript', 'TailwindCSS', 'GSAP', 'Responsive Design'] },
     { name: 'Backend Development', icon: 'fa-server', skills: ['Python', 'Django', 'Golang', 'PHP', 'Laravel', 'Firebase', 'PostgreSQL', 'MySQL', 'API Integration'] },
     { name: 'DevOps & Tools', icon: 'fa-cogs', skills: ['Git', 'Docker', 'Nginx', 'Ubuntu', 'Agile/Scrum'] },
+    { name: 'IT Infrastructure & Hotel Systems', icon: 'fa-network-wired', skills: ['MikroTik', 'Ruijie', 'PABX System', 'IT Support & Smart Door Lock', 'IT Hardware & Device Maintenance'] },
   ];
 </script>
 
 <svelte:head>
-  <title>Ricko Tiaka | Frontend & Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Ricko Caesar Aprilla Tiaka - Frontend & Full-Stack Developer" />
+  <title>Ricko Tiaka | Full-Stack Developer & IT Supervisor</title>
+  <meta name="description" content="Portfolio of Ricko Caesar Aprilla Tiaka â€” Full-Stack Developer, IT Supervisor, and Founder of NgomonginIT. Building fast, scalable web products and digital solutions." />
 </svelte:head>
 
 <!-- Hero -->
@@ -233,7 +281,7 @@
       </div>
 
       <div class="flex-1 text-center lg:text-left">
-        <p class="text-indigo-600 font-semibold tracking-widest uppercase text-xs mb-3">Frontend & Full-Stack Developer</p>
+        <p class="text-indigo-600 font-semibold tracking-widest uppercase text-xs mb-3">IT Supervisor Â· Full-Stack Developer Â· Founder</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 tracking-tight leading-tight">
           Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-500">Ricko Tiaka</span>
         </h1>
@@ -245,9 +293,15 @@
           <span class="inline-flex items-center gap-2"><i class="fas fa-map-marker-alt text-indigo-400 w-4"></i>Samarinda, Indonesia</span>
         </div>
 
-        <p class="text-base text-gray-600 leading-relaxed mb-8 max-w-3xl mx-auto lg:mx-0">
-          Results-driven Full-Stack Developer with 5+ years of experience delivering high-impact web applications and enterprise systems. Expert in React, Vue.js, and Django with strong focus on scalable architecture and performance optimization across government, education, and private sectors.
+        <p class="text-base text-gray-600 leading-relaxed mb-6 max-w-3xl mx-auto lg:mx-0">
+          Results-driven Full-Stack Developer with 6+ years of experience building fast, reliable web products and enterprise systems. Currently serving as Information Technology Supervisor at Golden Season Hotel and Founder of NgomonginIT, combining hands-on engineering with IT operations and tech education.
         </p>
+
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
+          <span class="px-3 py-1.5 text-xs font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">6+ Years Experience</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">20+ Projects Delivered</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-full bg-amber-50 text-amber-700 border border-amber-100">4,000+ Readers</span>
+        </div>
 
         <div class="flex flex-wrap justify-center lg:justify-start gap-3">
           <a href="#projects" class="group inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-full font-medium hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 shadow-lg shadow-indigo-200 hover:shadow-xl">
@@ -269,7 +323,7 @@
     <div class="text-center mb-16">
       <p class="text-indigo-600 font-semibold tracking-widest uppercase text-xs mb-3">Professional Experience</p>
       <h2 class="text-4xl sm:text-5xl font-bold text-gray-900">Career Path</h2>
-      <p class="text-gray-500 mt-3 max-w-xl mx-auto">5+ years of delivering impact across industries</p>
+      <p class="text-gray-500 mt-3 max-w-xl mx-auto">6+ years of delivering impact across industries</p>
     </div>
 
     <div class="max-w-4xl mx-auto space-y-6" bind:this={expRef}>
@@ -308,6 +362,17 @@
                 </div>
               {/each}
             </div>
+
+            {#if group.tools?.length}
+              <div class="mt-5 pt-4 border-t border-gray-100">
+                <p class="text-[11px] font-semibold tracking-widest uppercase text-gray-400 mb-2">Tools &amp; Skills</p>
+                <div class="flex flex-wrap gap-1.5">
+                  {#each group.tools as tool}
+                    <span class="px-2.5 py-1 text-[11px] font-medium rounded-md bg-gray-50 text-gray-600 border border-gray-200">{tool}</span>
+                  {/each}
+                </div>
+              </div>
+            {/if}
           </div>
         </div>
       {/each}
@@ -399,7 +464,7 @@
           <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
           <div class="relative h-48 overflow-hidden bg-gray-100 cursor-pointer" on:click={() => galleryComp.open(item.gallery, 0, item.title)} role="button" tabindex="0" on:keydown={(e) => e.key === 'Enter' && galleryComp.open(item.gallery, 0, item.title)}>
             {#if item.image}
-              <img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+              <img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />
             {:else}
               <div class="w-full h-full bg-gradient-to-br {color} flex items-center justify-center">
                 <span class="text-5xl font-bold text-white/80">{item.title.charAt(0)}</span>

@@ -14,6 +14,10 @@
   ::selection {
     @apply bg-indigo-500/20 text-indigo-900;
   }
+
+  img {
+    content-visibility: auto;
+  }
 }
 
 @layer components {
